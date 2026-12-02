@@ -28,6 +28,13 @@ EUIAboutPage aboutPage;
 void EUI::initialize()
 {
     uiServer.ui_init();
+
+    ImGuiIO& io = ImGui::GetIO();
+    ImFont* title_font = io.Fonts->AddFontFromFileTTF("src/flakesdk_tools/flakeditor/flakeditor_app/fonts/CascadiaCodeNF.ttf", 17.0f, nullptr);
+    ImFont* mono_font = io.Fonts->AddFontFromFileTTF("src/flakesdk_tools/flakeditor/flakeditor_app/fonts/CascadiaMonoNF.ttf", 17.0f, nullptr);
+    ImFont* mono_italic_font = io.Fonts->AddFontFromFileTTF("src/flakesdk_tools/flakeditor/flakeditor_app/fonts/CascadiaMonoNFItalic.ttf", 17.0f, nullptr);
+
+    ImGui::PushFont(mono_font, 0.0f);
 }
 void EUI::update()
 {
