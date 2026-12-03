@@ -6,18 +6,18 @@ inline Flake::GlobalServer globalServer;
 
 using namespace Flakeditor;
 
-char message[256];
+char name[256];
 float position[3];
 float rotation[3];
 float scale[3];
 
 void EUIInspector::handleInspector()
-{
+{   
     ImGui::Begin("Inspector", nullptr, ImGuiWindowFlags_NoCollapse);
     //Name
     ImGui::TextUnformatted("Name");
     ImGui::SameLine();
-    ImGui::InputText("##Name", message, sizeof(message));
+    ImGui::InputText("##Name", name, sizeof(name));
     // --- ImGui::SameLine();
     // --- ImGui::Button(u8"↺");
     //Position
