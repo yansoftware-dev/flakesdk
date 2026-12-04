@@ -97,8 +97,8 @@ void start_up_globals()
     globalServer.setVariable("EDITOR_SHOW_ASSET_VIEWER", true);
     globalServer.setVariable("EDITOR_SHOW_INSPECTOR", true);
 
-    globalServer.setVariable("EDITOR_ERR_POPUP_VALUE", std::string("Hello from error"));
-    globalServer.setVariable("EDITOR_SHOW_ERR_POPUP", true);
+    globalServer.setVariable("EDITOR_ERR_POPUP_VALUE", std::string(""));
+    globalServer.setVariable("EDITOR_SHOW_ERR_POPUP", false);
 
     globalServer.setVariable("EDITOR_COLOR_THEME", 0);
 
