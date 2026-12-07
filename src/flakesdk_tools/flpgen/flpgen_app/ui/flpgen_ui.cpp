@@ -65,7 +65,10 @@ void FlakeProjectGeneratorUI::update()
     ImGui::Spacing();
 
     if (ImGui::Button("GENERATE!"))
-    {
+    {   
+        globalServer.setVariable("PROJECT_NAME", std::string(project_name));
+        globalServer.setVariable("PROJECT_PATH", std::string(project_path));
+
         globalServer.setVariable("PROJ_GEN_START", true);
         globalServer.setVariable("PROJ_GEN_FINISH", false);
     }

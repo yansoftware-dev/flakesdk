@@ -23,7 +23,7 @@ set(SDK_TOOLS_EDITOR "${SDK_TOOLS_DIR}/flakeditor")
 set(SDK_TOOLS_MAPPER "${SDK_TOOLS_DIR}/hinge_mapper")
 set(SDK_TOOLS_FLPGEN "${SDK_TOOLS_DIR}/flpgen")
 
-#- GLF}
+#- GLFW
 
 if(WIN32)
     add_library(glfw STATIC IMPORTED)
@@ -83,6 +83,8 @@ add_library(imgui STATIC
 
     "${IMGUI_DIR}/imgui_impl_glfw.cpp"
     "${IMGUI_DIR}/imgui_impl_opengl3.cpp"
+
+    "${IMGUI_DIR}/imgui_stdlib.cpp"
 )
 
 target_include_directories(imgui
