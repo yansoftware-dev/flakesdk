@@ -6,6 +6,7 @@
 #include <fstream>
 #include <sstream>
 #include <filesystem>
+#include <exception>
 
 using namespace Flake;
 
@@ -135,4 +136,28 @@ void FileServer::removeFolder(std::string path)
         );
         return;
     }
+}
+
+void FileServer::copy(std::string from_path, std::string to_path, CopyMethods method)
+{
+    auto copy_method = std::filesystem::copy_options::none;
+
+    if (method == CopyMethods::UPDATE_EXISTING) {
+        copy_method = std::filesystem::copy_options::update_existing;
+    } else if (method == CopyMethods::RECURSIVE) {
+        copy_method = std::filesystem::copy_options::recursive;
+    } else if (method == CopyMethods::DIRS_ONLY) {
+        copy_method = std::filesystem::copy_options::directories_only;
+    } else if (method == CopyMethods::OVERWRITE_EXISTING) {
+        copy_method = std::filesystem::copy_options::overwrite_existing;
+    } else {
+        std::cout << "Error: Invalid or unsupported copy method! Using the default copy method (NONE)" << std::endl;
+    }
+
+    try {
+        std::filesystem::copy(from_path.c_str(), to_path.c_str(), copy_method);
+    } catch (std::exception e) {
+        std::cout << "Error when copying from \"" << from_path.c_str() << "\" to \"" << to_path.c_str() << "\" --- Error: " << e.what() << std::endl;
+    }
+    
 }
