@@ -9,6 +9,7 @@ using namespace FlPGen;
 
 char project_name[255];
 char project_path[255];
+char engine_path[255];
 
 ImFont* title_font = nullptr;
 ImFont* mono_font = nullptr;
@@ -46,6 +47,12 @@ void FlakeProjectGeneratorUI::update()
     ImGui::TextUnformatted("Project path:");
     ImGui::SameLine();
     ImGui::InputText("##Project path:", project_path, sizeof(project_path));
+
+    ImGui::Spacing();
+
+    ImGui::TextUnformatted("Engine path:");
+    ImGui::SameLine();
+    ImGui::InputText("##Engine path:", engine_path, sizeof(engine_path));
     ImGui::PopFont();
 
     ImGui::Spacing();
@@ -68,6 +75,7 @@ void FlakeProjectGeneratorUI::update()
     {   
         globalServer.setVariable("PROJECT_NAME", std::string(project_name));
         globalServer.setVariable("PROJECT_PATH", std::string(project_path));
+        globalServer.setVariable("ENGINE_PATH", std::string(engine_path));
 
         globalServer.setVariable("PROJ_GEN_START", true);
         globalServer.setVariable("PROJ_GEN_FINISH", false);

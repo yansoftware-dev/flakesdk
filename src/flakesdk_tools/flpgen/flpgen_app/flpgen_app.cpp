@@ -23,6 +23,7 @@ int FlakeProjectGeneratorApplication::run()
 
     globalServer.setVariable("PROJECT_NAME", std::string(""));
     globalServer.setVariable("PROJECT_PATH", std::string(""));
+    globalServer.setVariable("ENGINE_PATH", std::string(""));
 
     window.create("Flake Project Generator", 600, 600, false);
     ui.initialize();
