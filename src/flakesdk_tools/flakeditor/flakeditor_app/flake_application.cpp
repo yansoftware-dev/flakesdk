@@ -5,6 +5,7 @@
 #include "core/window.h"
 #include "ui/flakeditor_ui.h"
 #include "input/editor_input.h"
+#include "project/project_manager.h"
 
 inline Flake::GlobalServer globalServer;
 inline Flake::InputServer inputServer;
@@ -13,6 +14,7 @@ inline Flake::RenderServer renderServer;
 using namespace Flakeditor;
 
 inline EditorInputManager editorInputManager;
+inline EditorProjectManager editorProjectManager;
 
 void start_up_globals();
 
@@ -75,6 +77,13 @@ int FlakeApplication::run()
         {
             window.setShouldClose(true);
         }
+
+        if (std::any_cast<bool>(globalServer.getVariable("EDITOR_PROJECT_OPEN_START")))
+        {   
+            editorProjectManager.open_project(std::any_cast<std::string>(globalServer.getVariable("EDITOR_WISH_PROJECT_PATH")));
+            globalServer.setVariable("EDITOR_PROJECT_OPEN_FINISH", true);
+            globalServer.setVariable("EDITOR_PROJECT_OPEN_START", false);
+        }
     }
 
     editorUserInterface.terminate();
@@ -89,8 +98,10 @@ void start_up_globals()
 
     globalServer.setVariable("EDITOR_SHOW_WELCOME", false);
     globalServer.setVariable("EDITOR_SHOW_SETTINGS", false);
-    globalServer.setVariable("EDITOR_SHOW_NEW_PROJECT", true);
-    globalServer.setVariable("EDITOR_SHOW_OPEN_PROJECT", true);
+    globalServer.setVariable("EDITOR_SHOW_PROJECT_MANAGER", true);
+
+    globalServer.setVariable("EDITOR_PROJECT_OPEN_START", false);
+    globalServer.setVariable("EDITOR_PROJECT_OPEN_FINISHED", false);
 
     globalServer.setVariable("EDITOR_SHOW_ABOUT", false);
     globalServer.setVariable("EDITOR_SHOW_SCENE_TREE", true);
@@ -105,4 +116,5 @@ void start_up_globals()
     globalServer.setVariable("RENDERER_WIREFRAME_MODE", false);
 
     globalServer.setVariable("EDITOR_CURRENT_PROJECT_PATH", std::string("none"));
+    globalServer.setVariable("EDITOR_WISH_PROJECT_PATH", std::string("none"));
 }

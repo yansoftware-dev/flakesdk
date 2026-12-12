@@ -11,18 +11,7 @@ using namespace Flakeditor;
 
 const std::string PROJECT_FILE_EXTENSION = ".flproj";
 
-//  void ProjectManager::new_project(std::string name, std::string path)
-//  {   
-//      fileServer.createFolder(name, path);
-//      std::filesystem::path project_path = std::filesystem::path(path) / name;
-//  
-//      Flake::File project_file = fileServer.createFile(name + PROJECT_FILE_EXTENSION, project_path.string());
-//      fileServer.writeFile(project_file, std::string("FLAKE_SDK project"));
-//  
-//      globalServer.setVariable("EDITOR_CURRENT_PROJECT_PATH", project_path.string());
-//  }
-
-void ProjectManager::open_project(std::string path)
+void EditorProjectManager::open_project(std::string path)
 {
     std::error_code ec;
     const std::filesystem::path dir(path);
@@ -41,15 +30,17 @@ void ProjectManager::open_project(std::string path)
     } 
     
     for (const auto& file : std::filesystem::directory_iterator(path))
-    {
-        if (file.is_regular_file() && file.path().extension() == ".flproj") {
+    {   
+        if (file.is_regular_file() && file.path().extension() == (std::string)".flproj") {
             std::string projectPath = path;
             globalServer.setVariable("EDITOR_CURRENT_PROJECT", projectPath);
             ouputServer.println("Project path set! Path contains '.flproj'!");
+            globalServer.setVariable("EDITOR_OPEN_PROJECT_FINISHED", true);
+
             return;
         }
-        ouputServer.printErr("Couldn't locate '.flproj' file inside the given path!");
-        globalServer.setVariable("EDITOR_ERR_POPUP_VALUE", std::string("Couldn't locate '.flproj' file inside the given path!"));
-        globalServer.setVariable("EDITOR_SHOW_ERR_POPUP", true);
     }
+    ouputServer.printErr("Couldn't locate '.flproj' file inside the given path!");
+    globalServer.setVariable("EDITOR_ERR_POPUP_VALUE", std::string("Couldn't locate '.flproj' file inside the given path!"));
+    globalServer.setVariable("EDITOR_SHOW_ERR_POPUP", true);
 }

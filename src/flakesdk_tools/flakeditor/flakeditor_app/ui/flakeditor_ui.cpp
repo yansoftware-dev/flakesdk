@@ -11,6 +11,7 @@
 #include "editor_ui_elements/eui_editor_settings.h"
 #include "editor_ui_elements/eui_editor_about.h"
 #include "editor_ui_elements/eui_error_popup.h"
+#include "editor_ui_elements/eui_project_manager.h"
 
 inline Flake::UIServer uiServer;
 inline Flake::GlobalServer globalServer;
@@ -26,6 +27,7 @@ EUIAssetViewer assetViewer;
 EUIEditorSettings editorSettings;
 EUIAboutPage aboutPage;
 EUIErrorPopup errorPopup;
+EUIProjectManager projectManager;
 
 void EUI::initialize()
 {
@@ -52,6 +54,7 @@ void EUI::update()
     bool windowEditorSettings = std::any_cast<bool>(globalServer.getVariable("EDITOR_SHOW_SETTINGS"));
     unsigned int editor_theme = std::any_cast<int>(globalServer.getVariable("EDITOR_COLOR_THEME"));
     bool windowAbout = std::any_cast<bool>(globalServer.getVariable("EDITOR_SHOW_ABOUT"));
+    bool showProjectManager = std::any_cast<bool>(globalServer.getVariable("EDITOR_SHOW_PROJECT_MANAGER"));
 
     if (panelsSceneTree)
        sceneTree.handleSceneTree();
@@ -68,6 +71,9 @@ void EUI::update()
 
     if (popupError) {
         errorPopup.handleErrorPopup();
+    }
+    if (showProjectManager) {
+        projectManager.handleProjectManager();
     }
 
     if (editor_theme == 0) ImGui::StyleColorsDark();

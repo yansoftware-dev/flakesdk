@@ -17,9 +17,10 @@ void EUIMainMenuBar::handleMainMenuBar()
         ImGui::EndMenu();
     } 
     if (ImGui::BeginMenu("Project")) {
-        if (ImGui::MenuItem("New Project", "Ctrl + Shift + N")) {
-        }
-        if (ImGui::MenuItem("Open Project", "Ctrl + Shift + O")) {
+        //if (ImGui::MenuItem("New Project", "Ctrl + Shift + N")) {
+        //} Not needed!
+        if (ImGui::MenuItem("Open Project", "Ctrl + O")) {
+            globalServer.setVariable("EDITOR_SHOW_PROJECT_MANAGER", true);
         }
         ImGui::EndMenu();
     } 

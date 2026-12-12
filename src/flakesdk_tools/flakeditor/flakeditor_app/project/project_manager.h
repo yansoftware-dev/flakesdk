@@ -4,10 +4,9 @@
 
 namespace Flakeditor
 {
-    class ProjectManager
+    class EditorProjectManager
     {
     public:
-        //void new_project(std::string name, std::string path);
         void open_project(std::string path);
     };
 }
