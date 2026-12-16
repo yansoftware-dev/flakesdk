@@ -33,7 +33,7 @@ void EditorProjectManager::open_project(std::string path)
     {   
         if (file.is_regular_file() && file.path().extension() == (std::string)".flproj") {
             std::string projectPath = path;
-            globalServer.setVariable("EDITOR_CURRENT_PROJECT", projectPath);
+            globalServer.setVariable("EDITOR_CURRENT_PROJECT_PATH", projectPath);
             ouputServer.println("Project path set! Path contains '.flproj'!");
             globalServer.setVariable("EDITOR_OPEN_PROJECT_FINISHED", true);
 
