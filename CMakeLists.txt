@@ -16,6 +16,9 @@ set(ENGINE_DEPENDENCIES_DIR "${CMAKE_SOURCE_DIR}/dependencies")
 set(INCLUDE_DIR "${ENGINE_DEPENDENCIES_DIR}/include")
 set(LIB_DIR "${ENGINE_DEPENDENCIES_DIR}/lib")
 
+#- Flake SDK sandbox path
+set(SANDBOX_DIR "${SRC_DIR}/sandbox")
+
 #- Flake SDK tools paths
 
 set(SDK_TOOLS_DIR "${CMAKE_SOURCE_DIR}/src/flakesdk_tools")
@@ -145,6 +148,26 @@ target_link_libraries(flakesdk
         ${GLFW_TARGET}
 )
 
+#- Flake SDK Sandbox (test_app)
+
+file(GLOB_RECURSE SANDBOX_SOURCES CONFIGURE_DEPENDS
+    "${SANDBOX_DIR}/*.cpp"
+)
+
+add_executable(sandbox
+    ${SANDBOX_SOURCES}
+)
+
+target_include_directories(sandbox
+    PRIVATE
+        "${SRC_DIR}"
+)
+
+target_link_libraries(sandbox
+    PRIVATE
+        flakesdk
+)
+
 #- Flake SDK Editor (tool)
 
 file(GLOB_RECURSE EDITOR_SOURCES CONFIGURE_DEPENDS
@@ -212,11 +235,13 @@ if(MSVC)
     target_compile_options(flakeditor PRIVATE /W4)
     target_compile_options(hinge_mapper PRIVATE /W4)
     target_compile_options(flpgen PRIVATE /W4)
-    #target_compile_options(sandbox PRIVATE /W4)
+
+    target_compile_options(sandbox PRIVATE /W4)
 else()
     target_compile_options(flakesdk PRIVATE -Wall -Wextra -Wpedantic)
     target_compile_options(flakeditor PRIVATE -Wall -Wextra -Wpedantic)
     target_compile_options(hinge_mapper PRIVATE -Wall -Wextra -Wpedantic)
     target_compile_options(flpgen PRIVATE -Wall -Wextra -Wpedantic)
-    #target_compile_options(sandbox PRIVATE -Wall -Wextra -Wpedantic)
+    
+    target_compile_options(sandbox PRIVATE -Wall -Wextra -Wpedantic)
 endif()
