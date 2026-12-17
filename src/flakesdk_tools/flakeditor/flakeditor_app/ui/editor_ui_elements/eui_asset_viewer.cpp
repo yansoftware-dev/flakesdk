@@ -11,7 +11,7 @@ using namespace Flakeditor;
 
 void EUIAssetViewer::handleAssetViewer()
 {   
-    ImGui::Begin("AssetViewer", nullptr, ImGuiWindowFlags_NoCollapse);
+    ImGui::Begin("Asset Viewer", nullptr, ImGuiWindowFlags_NoCollapse);
 
     std::string project_path = std::any_cast<std::string>(globalServer.getVariable("EDITOR_CURRENT_PROJECT_PATH"));
     
@@ -25,14 +25,19 @@ void EUIAssetViewer::handleAssetViewer()
             {   
                 std::string filename_string = file.path().filename().string();
                 const char* filename = filename_string.c_str();
-                ImGui::Text(filename);
+
+                ImGui::SameLine();
+                ImGui::ImageButton(filename, nullptr, ImVec2(50,50));
+                
             }
 
             if (file.is_directory())
             {
                 std::string dirname_string = file.path().filename().string() + "/ ";
                 const char* dirname = dirname_string.c_str();
-                ImGui::Text(dirname);
+                
+                ImGui::SameLine();
+                ImGui::ImageButton(dirname, nullptr, ImVec2(50,50));
             }
         }
     }

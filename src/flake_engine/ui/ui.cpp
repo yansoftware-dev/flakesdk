@@ -5,7 +5,7 @@
 
 using namespace Flake;
 
-void UIServer::ui_init() 
+void UIServer::initialize() 
 {
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
@@ -19,7 +19,7 @@ void UIServer::ui_init()
     ImGui_ImplGlfw_InitForOpenGL(glfwGetCurrentContext(), true);
     ImGui_ImplOpenGL3_Init("#version 330");
 }
-void UIServer::ui_begin() 
+void UIServer::begin() 
 {
     glfwPollEvents();
     if (glfwGetWindowAttrib(glfwGetCurrentContext(), GLFW_ICONIFIED) != 0) {
@@ -35,7 +35,7 @@ void UIServer::ui_begin()
         ImGuiDockNodeFlags_PassthruCentralNode
     );
 }
-void UIServer::ui_set_style(UIStyle style) 
+void UIServer::setStyle(UIStyle style) 
 {
     if (style == UIStyle::DARK) { ImGui::StyleColorsDark(); }
     else if (style == UIStyle::LIGHT) { ImGui::StyleColorsLight(); }
@@ -53,7 +53,7 @@ void UIServer::ui_set_style(UIStyle style)
         imGuiStyle.Colors[ImGuiCol_WindowBg].w = 1.0f;
     }
 }
-void UIServer::ui_end() 
+void UIServer::end() 
 {
     ImGui::Render();
 
@@ -66,7 +66,7 @@ void UIServer::ui_end()
 
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
-void UIServer::ui_destroy() 
+void UIServer::destroy() 
 {
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplGlfw_Shutdown();

@@ -31,7 +31,7 @@ EUIProjectManager projectManager;
 
 void EUI::initialize()
 {
-    uiServer.ui_init();
+    uiServer.initialize();
 
     ImGuiIO& io = ImGui::GetIO();
     ImFont* title_font = io.Fonts->AddFontFromFileTTF("src/flakesdk_tools/flakeditor/flakeditor_app/fonts/CascadiaCodeNF.ttf", 17.0f, nullptr);
@@ -42,7 +42,7 @@ void EUI::initialize()
 }
 void EUI::update()
 {
-    uiServer.ui_begin();
+    uiServer.begin();
 
     mainMenuBar.handleMainMenuBar();
 
@@ -81,9 +81,9 @@ void EUI::update()
     else if (editor_theme == 2) ImGui::StyleColorsClassic();
     else outputServer.printErr("Unknown editor theme!");
 
-    uiServer.ui_end();
+    uiServer.end();
 }   
 void EUI::terminate()
 {
-    uiServer.ui_destroy();
+    uiServer.destroy();
 }

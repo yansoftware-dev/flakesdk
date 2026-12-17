@@ -14,11 +14,11 @@ namespace Flake {
 
     class UIServer {
     public:
-        void ui_init();
-        void ui_set_style(UIStyle style);
-        void ui_begin();
-        void ui_end();
-        void ui_destroy();
+        void initialize();
+        void setStyle(UIStyle style);
+        void begin();
+        void end();
+        void destroy();
     private:
         float m_mainScale = 1.0f;
         ImGuiIO* m_io = nullptr;

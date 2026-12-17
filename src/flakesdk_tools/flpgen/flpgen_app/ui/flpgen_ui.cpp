@@ -16,8 +16,8 @@ ImFont* mono_font = nullptr;
 
 void FlakeProjectGeneratorUI::initialize()
 {
-    uiServer.ui_init();
-    uiServer.ui_set_style(Flake::UIStyle::DARK);
+    uiServer.initialize();
+    uiServer.setStyle(Flake::UIStyle::DARK);
 
     ImGuiIO& io = ImGui::GetIO();
     title_font = io.Fonts->AddFontFromFileTTF("src/flakesdk_tools/flpgen/flpgen_app/fonts/CascadiaCodeNF.ttf", 17.0f, nullptr);
@@ -28,7 +28,7 @@ void FlakeProjectGeneratorUI::initialize()
 
 void FlakeProjectGeneratorUI::update()
 {
-    uiServer.ui_begin();
+    uiServer.begin();
 
     ImGui::PushFont(title_font, 0.0f);
     ImGui::Begin("Generate a FlakeSDK Project:", nullptr, ImGuiWindowFlags_NoCollapse);
@@ -83,10 +83,10 @@ void FlakeProjectGeneratorUI::update()
 
     ImGui::End();
 
-    uiServer.ui_end();
+    uiServer.end();
 }
 
 void FlakeProjectGeneratorUI::destroy()
 {
-    uiServer.ui_destroy();
+    uiServer.destroy();
 }
