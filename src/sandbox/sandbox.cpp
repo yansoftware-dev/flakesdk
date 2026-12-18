@@ -27,12 +27,35 @@ int main(void)
     uiServer.initialize();
     uiServer.setStyle(Flake::UIStyle::DARK);
 
+    Datatypes::MeshObject cube;
+    cube.mesh.makeCube();
+
+    Datatypes::Camera camera;
+    camera.setFreeCamera(true);
+
+    renderServer.addToQueue(cube);
+
     while (!windowServer.shouldWindowClose(window))
-    {
+    {   
+        windowServer.updateWindow(window);
+
+        camera.update();
+        renderServer.setCameraProjection(camera.getProjection());
+        renderServer.setCameraTransform(camera.getViewMatrix());
+        
+        renderServer.clear();
         renderServer.render();
 
         uiServer.begin();
-        // UI
+
+        ImGui::Begin("Feature test:", nullptr, ImGuiWindowFlags_NoDocking);
+        ImGui::Text("Texture Loading!");
+        if (ImGui::Button("Quit"))
+        {
+            windowServer.setWindowShouldClose(window, true);
+        }
+        ImGui::End();
+
         uiServer.end();
     }
 
