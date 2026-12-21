@@ -29,7 +29,11 @@ void RenderServer::initialize()
     glEnableVertexAttribArray(1);
     glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Datatypes::Vertex), (void*)offsetof(Datatypes::Vertex, color_rgb));
     glEnableVertexAttribArray(2);
-    glVertexAttribIPointer(2, 1, GL_INT, sizeof(Datatypes::Vertex), reinterpret_cast<void*>(offsetof(Datatypes::Vertex, model_id)));
+    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(Datatypes::Vertex), (void*)offsetof(Datatypes::Vertex, uv_position));
+    glEnableVertexAttribArray(3);
+    glVertexAttribIPointer(3, 1, GL_INT, sizeof(Datatypes::Vertex), reinterpret_cast<void*>(offsetof(Datatypes::Vertex, model_id)));
+    glEnableVertexAttribArray(4);
+    glVertexAttribIPointer(4, 1, GL_INT, sizeof(Datatypes::Vertex), reinterpret_cast<void*>(offsetof(Datatypes::Vertex, texture_id)));
 
     Flake::File default_vert_shader;
     Flake::File default_frag_shader;
@@ -78,6 +82,7 @@ void RenderServer::render()
 
     uint32_t total_prev_vert_count = 0;
     uint32_t model_id = 0;
+    uint32_t texture_id = 0;
     for (auto* object : m_render_queue) {
         for (Datatypes::Vertex v : object->mesh.vertices) {
             v.model_id = model_id;
@@ -90,12 +95,50 @@ void RenderServer::render()
             e_data.push_back(edited_e);
         }
 
+        {
+            glActiveTexture(object->material.texture.texture_id);
+            glBindTexture(GL_TEXTURE_2D, object->material.texture.getGlTexture());
+
+            //- Texture Filter
+            if (object->material.texture.filer == Datatypes::ImageFilter::LINEAR) {
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+            } else if (object->material.texture.filer == Datatypes::ImageFilter::NEAREST) {
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+            } else {
+                std::cout << "Invalid Image Filter entered! Using default. (LINEAR)" << std::endl;
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+            }
+
+            //- Repeat Mode
+            if (object->material.texture.repeat_mode == Datatypes::ImageRepeatMode::REPEAT) {
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+            } else if (object->material.texture.repeat_mode == Datatypes::ImageRepeatMode::MIRRORED_REPEAT) {
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT);
+            } else if (object->material.texture.repeat_mode == Datatypes::ImageRepeatMode::CLAMP_TO_EDGE) {
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+            } else {
+                std::cout << "Invalid Image Filter entered! Using default. (LINEAR)" << std::endl;
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+            }
+
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, object->material.texture.width, object->material.texture.height, 0 , GL_RGBA, GL_UNSIGNED_BYTE, object->material.texture.getData());
+            glGenerateMipmap(GL_TEXTURE_2D);
+
+            glBindTexture(GL_TEXTURE_2D, object->material.texture.getGlTexture());
+        }   
+
         model.push_back(object->getTransform());
 
         total_prev_vert_count += (uint32_t)object->mesh.vertices.size();
         model_id++;
     }
-
 
     view = m_camera_transform;
     projection = m_camera_projection;
@@ -108,6 +151,8 @@ void RenderServer::render()
     glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
     int projectionLoc = glGetUniformLocation(m_default_shader.ID, "projection");
     glUniformMatrix4fv(projectionLoc, 1, GL_FALSE, glm::value_ptr(projection));
+    int textureLoc = glGetUniformLocation(m_default_shader.ID, "tex");
+    glUniform1i(textureLoc, 0);
 
     glBindVertexArray(VAO);
 

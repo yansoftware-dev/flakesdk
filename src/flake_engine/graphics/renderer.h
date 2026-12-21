@@ -28,6 +28,7 @@ namespace Flake {
         
         std::vector<Datatypes::Vertex> v_data;
         std::vector<uint32_t> e_data;
+        std::vector<char*> t_data;
 
         Datatypes::Shader m_default_shader;
 

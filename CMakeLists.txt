@@ -120,16 +120,23 @@ endif()
 
 #- STB Image
 
-set(STBI_DIR "${INCLUDE_DIR}/stb")
+set(STBI_SOURCE "${INCLUDE_DIR}/stb/stb_image.cpp")
 
-if(NOT EXISTS "${STBI_DIR}")
-    message(WARNING
-        "STBI was not found at:\n"
-        "  ${STBI_DIR}\n"
-        "Make sure STBI is installed in the dependencies/include directory."
+if(NOT EXISTS "${STBI_SOURCE}")
+    message(FATAL_ERROR
+        "Could not find stbi at:\n"
+        "  ${STBI_SOURCE}"
     )
 endif()
 
+add_library(stbi STATIC
+    "${STBI_SOURCE}"
+)
+
+target_include_directories(glad
+    PUBLIC
+        "${INCLUDE_DIR}"
+)
 #-Flake SDK Engine (library)
 
 file(GLOB_RECURSE ENGINE_SOURCES CONFIGURE_DEPENDS
@@ -157,6 +164,7 @@ target_link_libraries(flakesdk
     PUBLIC
         imgui
         glad
+        stbi
         ${GLFW_TARGET}
 )
 

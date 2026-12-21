@@ -28,7 +28,15 @@ int main(void)
     uiServer.setStyle(Flake::UIStyle::DARK);
 
     Datatypes::MeshObject cube;
-    cube.mesh.makeCube();
+    cube.mesh.makeQuad();
+    Datatypes::Material material;
+    material.texture.setTexture("src\\sandbox\\asssets\\femme_soule.png", 1);
+    material.texture.filer = Datatypes::ImageFilter::LINEAR;
+    material.texture.repeat_mode = Datatypes::ImageRepeatMode::REPEAT;
+    cube.material = material;
+    
+    std::cout << material.texture.path << std::endl;
+    std::cout << material.texture.path.c_str() << std::endl;
 
     Datatypes::Camera camera;
     camera.setFreeCamera(true);

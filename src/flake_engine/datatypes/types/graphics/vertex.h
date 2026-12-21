@@ -7,7 +7,8 @@ namespace Datatypes {
     struct Vertex {
         glm::vec3 position;
         glm::vec3 color_rgb;
-        uint32_t model_id; 
-        //unsigned int texture_id;
+        glm::vec2 uv_position;
+        uint32_t model_id;
+        uint32_t texture_id;
     };
 };
