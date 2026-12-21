@@ -118,6 +118,18 @@ if(NOT EXISTS "${GLM_DIR}")
     )
 endif()
 
+#- STB Image
+
+set(STBI_DIR "${INCLUDE_DIR}/stb")
+
+if(NOT EXISTS "${STBI_DIR}")
+    message(WARNING
+        "STBI was not found at:\n"
+        "  ${STBI_DIR}\n"
+        "Make sure STBI is installed in the dependencies/include directory."
+    )
+endif()
+
 #-Flake SDK Engine (library)
 
 file(GLOB_RECURSE ENGINE_SOURCES CONFIGURE_DEPENDS
