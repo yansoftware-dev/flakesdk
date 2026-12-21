@@ -5,5 +5,6 @@
 namespace Datatypes {
     struct Material {
         Shader shader;
+        ImageTexture texture;
     };
 }

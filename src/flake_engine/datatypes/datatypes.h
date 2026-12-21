@@ -4,3 +4,4 @@
 #include "types/graphics/mesh.h"
 #include "types/graphics/material.h"
 #include "types/graphics/shader.h"
+#include "types/graphics/image_texture.h"
