@@ -3,6 +3,10 @@
 #include <glad/glad.h>
 #include "../datatypes/datatypes.h"
 
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+
 namespace Flake {
 
     enum RenderMode 
@@ -34,5 +38,6 @@ namespace Flake {
 
         glm::mat4 m_camera_projection{0};
         glm::mat4 m_camera_transform{0};
+        uint16_t m_camera_fov;
     };
 }

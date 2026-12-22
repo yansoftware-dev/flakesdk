@@ -9,12 +9,14 @@ namespace Datatypes {
         float near_plane = 0.01f;
         float far_plane = 1000.0f;
 
+        unsigned int res_width, res_height;
+
         float freecam_speed = 2.5f; // - default
         float freecam_sensitivity = 0.25f; // - default
         bool free_cam = false;
 
         glm::mat4 getProjection() {
-            return glm::perspective(glm::radians(fov), 800.0f / 600.0f, near_plane, far_plane);
+            return glm::perspective(glm::radians(fov), (float)res_width / (float)res_height, near_plane, far_plane);
         }
         glm::mat4 getViewMatrix() const;
 
@@ -24,6 +26,7 @@ namespace Datatypes {
         void setFreeCamera(bool yesorno) { free_cam = yesorno; }
         void setFreeCameraSpeed(float speed) { freecam_speed = speed; }
         void setFreeCameraSensitivity(float sens) { freecam_sensitivity = sens; }
+        void setResolution(unsigned int width, unsigned int height) { res_width = width; res_height = height; }
 
     private:
         void updateMouseLook();

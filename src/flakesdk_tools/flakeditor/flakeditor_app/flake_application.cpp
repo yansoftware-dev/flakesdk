@@ -63,9 +63,12 @@ int FlakeApplication::run()
         editorInputManager.update();
         window.update();
 
+        camera.setResolution(window.getWidth(), window.getHeight());
         camera.update();
         renderServer.setCameraProjection(camera.getProjection());
         renderServer.setCameraTransform(camera.getViewMatrix());
+
+
         if (std::any_cast<bool>(globalServer.getVariable("RENDERER_WIREFRAME_MODE"))) {
             renderServer.setRenderMode(Flake::RenderMode::WIREFRAME);
         } else {

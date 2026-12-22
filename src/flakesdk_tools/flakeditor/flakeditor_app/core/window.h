@@ -13,6 +13,9 @@ namespace Flakeditor
         void close();
         void setTitle(std::string& title);
 
+        int getWidth();
+        int getHeight();
+
         bool shouldClose();
         void setShouldClose(bool value);
     private:

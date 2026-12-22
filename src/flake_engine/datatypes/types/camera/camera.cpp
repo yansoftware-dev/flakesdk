@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <algorithm>
+#include <GLFW/glfw3.h>
 
 using namespace Datatypes;
 

@@ -29,10 +29,12 @@ int main(void)
 
     Datatypes::MeshObject cube;
     cube.mesh.makeQuad();
+
     Datatypes::Material material;
     material.texture.setTexture("src\\sandbox\\asssets\\femme_soule.png", 1);
-    material.texture.filer = Datatypes::ImageFilter::LINEAR;
+    material.texture.filer = Datatypes::ImageFilter::NEAREST;
     material.texture.repeat_mode = Datatypes::ImageRepeatMode::REPEAT;
+
     cube.material = material;
     
     std::cout << material.texture.path << std::endl;
@@ -47,6 +49,8 @@ int main(void)
     {   
         windowServer.updateWindow(window);
 
+        camera.setResolution(window.width, window.height);
+        //std::cout << window.width << " " << window.height << std::endl;
         camera.update();
         renderServer.setCameraProjection(camera.getProjection());
         renderServer.setCameraTransform(camera.getViewMatrix());

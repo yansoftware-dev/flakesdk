@@ -47,3 +47,6 @@ void EditorWindow::setShouldClose(bool value)
 {
     windowServer.setWindowShouldClose(window, value);
 }
+
+int EditorWindow::getWidth() { return (int)window.width; }
+int EditorWindow::getHeight() { return (int)window.height; }
