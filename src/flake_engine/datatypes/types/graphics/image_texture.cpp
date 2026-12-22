@@ -10,6 +10,8 @@ void ImageTexture::setTexture(std::string path_to_texture, uint32_t id)
     path = path_to_texture;
     texture_id = id;
     glGenTextures(1, &gl_texture);
+    stbi_set_flip_vertically_on_load(true);
+    bytes = stbi_load(path.c_str(), &width, &height, &color_channels, 0);
 }
 
 GLuint ImageTexture::getGlTexture() 
@@ -19,8 +21,6 @@ GLuint ImageTexture::getGlTexture()
 
 unsigned char* ImageTexture::getData()
 {   
-    stbi_set_flip_vertically_on_load(true);
-    bytes = stbi_load(path.c_str(), &width, &height, &color_channels, 0);
     return bytes;
 }
 
