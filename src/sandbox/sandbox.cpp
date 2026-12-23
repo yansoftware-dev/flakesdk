@@ -23,16 +23,17 @@ int main(void)
 
     renderServer.initialize();
     renderServer.setRenderMode(Flake::RenderMode::NORMAL);
+    bool wireframe_enabled = false;
 
     uiServer.initialize();
     uiServer.setStyle(Flake::UIStyle::DARK);
 
     Datatypes::MeshObject cube;
-    cube.mesh.makeQuad();
+    cube.mesh.makeCube();
 
     Datatypes::Material material;
     material.texture.setTexture("src\\sandbox\\asssets\\femme_soule.png", 1);
-    material.texture.filer = Datatypes::ImageFilter::NEAREST;
+    material.texture.filer = Datatypes::ImageFilter::LINEAR;
     material.texture.repeat_mode = Datatypes::ImageRepeatMode::REPEAT;
 
     cube.material = material;
@@ -62,10 +63,20 @@ int main(void)
 
         ImGui::Begin("Feature test:", nullptr, ImGuiWindowFlags_NoDocking);
         ImGui::Text("Texture Loading!");
+
         if (ImGui::Button("Quit"))
         {
             windowServer.setWindowShouldClose(window, true);
         }
+        if (ImGui::Checkbox("Wirefram", &wireframe_enabled))
+        {   
+            if (wireframe_enabled) {
+                renderServer.setRenderMode(Flake::RenderMode::WIREFRAME);
+            } else {
+                renderServer.setRenderMode(Flake::RenderMode::NORMAL);
+            }
+        }
+
         ImGui::End();
 
         uiServer.end();
