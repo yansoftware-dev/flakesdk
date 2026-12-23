@@ -87,6 +87,18 @@ void RenderServer::render()
         for (Datatypes::Vertex v : object->mesh.vertices) {
             v.model_id = model_id;
 
+            if (object->material.triplanar == true)
+            {
+                v.uv_position.x *= object->scale.x;
+                v.uv_position.y *= object->scale.y;
+
+                v.uv_position.x *= object->material.uv_scale.x;
+                v.uv_position.y *= object->material.uv_scale.y;
+
+                v.uv_position.x += object->material.uv_offset.x;
+                v.uv_position.y += object->material.uv_offset.y;
+            }
+
             v_data.push_back(v);
         }
 
@@ -123,7 +135,7 @@ void RenderServer::render()
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
             } else {
-                std::cout << "Invalid Image Filter entered! Using default. (LINEAR)" << std::endl;
+                std::cout << "Invalid Image Repeat Mode entered! Using default. (REPEAT)" << std::endl;
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
             }
