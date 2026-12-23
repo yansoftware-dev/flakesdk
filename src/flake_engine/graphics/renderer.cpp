@@ -62,15 +62,15 @@ void RenderServer::setRenderMode(RenderMode mode)
 
 void RenderServer::setCameraProjection(glm::mat4 projection) { m_camera_projection = projection; }
 
-void RenderServer::setCameraTransform(glm::mat4 transform) {m_camera_transform = transform; }
+void RenderServer::setCameraTransform(glm::mat4 transform) { m_camera_transform = transform; }
 
 void RenderServer::addToQueue(Datatypes::MeshObject& object) { m_render_queue.push_back(&object); }
 
-void RenderServer::clear() { glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); }
+void RenderServer::clear() { glClear( GL_COLOR_BUFFER_BIT ); }
 
 void RenderServer::render()
 {      
-    clear();  
+    glClear( GL_DEPTH_BUFFER_BIT );
 
     v_data.clear();
     e_data.clear();
@@ -82,7 +82,7 @@ void RenderServer::render()
 
     uint32_t total_prev_vert_count = 0;
     uint32_t model_id = 0;
-    uint32_t texture_id = 0;
+    
     for (auto* object : m_render_queue) {
         for (Datatypes::Vertex v : object->mesh.vertices) {
             v.model_id = model_id;
