@@ -8,5 +8,9 @@ out vec4 FragColor;
 uniform sampler2D tex;
 
 void main() {
-    FragColor = texture(tex, vTexCoord);
+    if (texture(tex, vTexCoord).a < 0.1)
+        discard;
+    else {
+        FragColor = texture(tex, vTexCoord);
+    }
 }
