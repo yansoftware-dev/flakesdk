@@ -40,6 +40,11 @@ void Shader::load() {
 
     fragment_shader = glCreateShader(GL_FRAGMENT_SHADER);
     glShaderSource(fragment_shader, 1, &frag_shader_data, NULL);
+
+    //std::cout << "GL: " << glGetString(GL_VERSION) << '\n';
+    //std::cout << "GLSL: " << glGetString(GL_SHADING_LANGUAGE_VERSION) << '\n';
+    //std::cout << "Shader begins: [" << frag_shader_code.substr(0, 80) << "]\n";
+
     glCompileShader(fragment_shader); //Compiling shader
     //std::cout << glGetError() << std::endl;
 

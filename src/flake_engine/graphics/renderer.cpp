@@ -43,7 +43,14 @@ void RenderServer::initialize()
     m_default_shader.vertex_shader_file = default_vert_shader;
     m_default_shader.fragment_shader_file = default_frag_shader;
 
+    glGenTextures(1, &texture_array);
+
     m_default_shader.load();
+
+    std::cout << "OpenGL: "
+          << glGetString(GL_VERSION) << '\n'
+          << "GLSL: "
+          << glGetString(GL_SHADING_LANGUAGE_VERSION) << '\n';
 
     // ...
 }
@@ -82,6 +89,7 @@ void RenderServer::render()
 
     uint32_t total_prev_vert_count = 0;
     uint32_t model_id = 0;
+    std::vector<GLint> texture_index;
     
     for (auto* object : m_render_queue) {
         for (Datatypes::Vertex v : object->mesh.vertices) {
@@ -107,43 +115,45 @@ void RenderServer::render()
             e_data.push_back(edited_e);
         }
 
+        if (object->material.texture.empty == false)
         {
             glActiveTexture(object->material.texture.texture_id);
-            glBindTexture(GL_TEXTURE_2D, object->material.texture.getGlTexture());
+            glBindTexture(GL_TEXTURE_2D_ARRAY, texture_array);
+            texture_index.push_back(object->material.texture.texture_id);
 
             //- Texture Filter
             if (object->material.texture.filer == Datatypes::ImageFilter::LINEAR) {
-                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+                glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+                glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
             } else if (object->material.texture.filer == Datatypes::ImageFilter::NEAREST) {
-                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+                glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+                glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
             } else {
                 std::cout << "Invalid Image Filter entered! Using default. (LINEAR)" << std::endl;
-                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+                glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+                glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
             }
 
             //- Repeat Mode
             if (object->material.texture.repeat_mode == Datatypes::ImageRepeatMode::REPEAT) {
-                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+                glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_S, GL_REPEAT);
+                glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_T, GL_REPEAT);
             } else if (object->material.texture.repeat_mode == Datatypes::ImageRepeatMode::MIRRORED_REPEAT) {
-                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
-                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT);
+                glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT);
+                glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT);
             } else if (object->material.texture.repeat_mode == Datatypes::ImageRepeatMode::CLAMP_TO_EDGE) {
-                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+                glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+                glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
             } else {
                 std::cout << "Invalid Image Repeat Mode entered! Using default. (REPEAT)" << std::endl;
-                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-                glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+                glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_S, GL_REPEAT);
+                glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_T, GL_REPEAT);
             }
 
-            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, object->material.texture.width, object->material.texture.height, 0 , GL_RGBA, GL_UNSIGNED_BYTE, object->material.texture.getData());
-            glGenerateMipmap(GL_TEXTURE_2D);
+            glTexImage2D(GL_TEXTURE_2D_ARRAY, 0, GL_RGBA, object->material.texture.width, object->material.texture.height, 0 , GL_RGBA, GL_UNSIGNED_BYTE, object->material.texture.getData());
+            glGenerateMipmap(GL_TEXTURE_2D_ARRAY);
 
-            glBindTexture(GL_TEXTURE_2D, object->material.texture.getGlTexture());
+            glBindTexture(GL_TEXTURE_2D_ARRAY, object->material.texture.getGlTexture());
         }   
 
         model.push_back(object->getTransform());
@@ -163,7 +173,7 @@ void RenderServer::render()
     glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
     int projectionLoc = glGetUniformLocation(m_default_shader.ID, "projection");
     glUniformMatrix4fv(projectionLoc, 1, GL_FALSE, glm::value_ptr(projection));
-    int textureLoc = glGetUniformLocation(m_default_shader.ID, "tex");
+    int textureLoc = glGetUniformLocation(m_default_shader.ID, "textures");
     glUniform1i(textureLoc, 0);
 
     glBindVertexArray(VAO);

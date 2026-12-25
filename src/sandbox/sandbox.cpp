@@ -29,19 +29,35 @@ int main(void)
     uiServer.setStyle(Flake::UIStyle::DARK);
 
     Datatypes::MeshObject cube;
+    Datatypes::MeshObject cube2;
+    Datatypes::MeshObject cube3;
     cube.mesh.makeCube();
+    cube2.mesh.makeCube();
+    cube3.mesh.makeCube();
 
     Datatypes::Material material;
-    material.texture.setTexture("src\\sandbox\\asssets\\femme_soule.png", 1);
+    Datatypes::Material material2;
+    material.texture.setTexture("src\\sandbox\\asssets\\catpfp.png", 1);
     material.texture.filer = Datatypes::ImageFilter::LINEAR;
     material.texture.repeat_mode = Datatypes::ImageRepeatMode::REPEAT;
 
+    material2.texture.setTexture("src\\sandbox\\asssets\\femme_soule.png", 2);
+    material2.texture.filer = Datatypes::ImageFilter::LINEAR;
+    material2.texture.repeat_mode = Datatypes::ImageRepeatMode::REPEAT;
+
     cube.material = material;
+    cube2.material = material2;
+    cube3.material = material;
 
     Datatypes::Camera camera;
     camera.setFreeCamera(true);
 
     renderServer.addToQueue(cube);
+    renderServer.addToQueue(cube2);
+    renderServer.addToQueue(cube3);
+
+    cube2.setPosition(1,1,1);
+    cube3.setPosition(-1,-1,-1);
 
     float x = 1.0f; 
     float y = 1.0f;

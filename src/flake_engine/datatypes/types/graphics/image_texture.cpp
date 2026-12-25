@@ -9,9 +9,9 @@ void ImageTexture::setTexture(std::string path_to_texture, uint32_t id)
 {
     path = path_to_texture;
     texture_id = id;
-    glGenTextures(1, &gl_texture);
     stbi_set_flip_vertically_on_load(true);
     bytes = stbi_load(path.c_str(), &width, &height, &color_channels, 0);
+    empty = false;
 }
 
 GLuint ImageTexture::getGlTexture() 
@@ -28,4 +28,5 @@ void ImageTexture::deleteTexture()
 {
     glDeleteTextures(1, &gl_texture);
     stbi_image_free(bytes);
+    empty = true;
 }

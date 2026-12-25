@@ -21,6 +21,7 @@ namespace Datatypes {
         uint32_t texture_id;
 
         int width, height, color_channels;
+        bool empty = true;
 
         ImageFilter filer = ImageFilter::LINEAR;
         ImageRepeatMode repeat_mode = ImageRepeatMode::REPEAT;

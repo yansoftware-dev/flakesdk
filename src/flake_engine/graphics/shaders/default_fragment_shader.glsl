@@ -2,15 +2,15 @@
 
 in vec3 vColor; 
 in vec2 vTexCoord;
+flat in int vTextureID;
 
 out vec4 FragColor;
-
-uniform sampler2D tex;
+uniform sampler2D textures;
 
 void main() {
-    if (texture(tex, vTexCoord).a < 0.1)
+    if (texture(textures, vTexCoord).a < 0.1)
         discard;
     else {
-        FragColor = texture(tex, vTexCoord);
+        FragColor = texture(textures, vec3(vTexCoord.xy, vTextureID));
     }
 }
