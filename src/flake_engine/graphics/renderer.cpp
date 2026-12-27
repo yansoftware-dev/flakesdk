@@ -43,15 +43,12 @@ void RenderServer::initialize()
     m_default_shader.vertex_shader_file = default_vert_shader;
     m_default_shader.fragment_shader_file = default_frag_shader;
 
-    glGenTextures(1, &texture_array);
+    //glGenTextures(1, &texture_array);
 
     m_default_shader.load();
 
     std::cout << "OpenGL: "
-          << glGetString(GL_VERSION) << '\n'
-          << "GLSL: "
-          << glGetString(GL_SHADING_LANGUAGE_VERSION) << '\n';
-
+          << glGetString(GL_VERSION) << '\n';
     // ...
 }
 
@@ -95,6 +92,10 @@ void RenderServer::render()
         for (Datatypes::Vertex v : object->mesh.vertices) {
             v.model_id = model_id;
 
+            if (object->material.texture.empty == false) {
+                v.texture_id = object->material.texture.texture_id;
+            }
+
             if (object->material.triplanar == true)
             {
                 v.uv_position.x *= object->scale.x;
@@ -118,14 +119,13 @@ void RenderServer::render()
         if (object->material.texture.empty == false)
         {
             glActiveTexture(object->material.texture.texture_id);
-            glBindTexture(GL_TEXTURE_2D_ARRAY, texture_array);
-            texture_index.push_back(object->material.texture.texture_id);
-
+            glBindTexture(GL_TEXTURE_2D_ARRAY, object->material.texture.texture_id);
+            //texture_index.push_back(object->material.texture.texture_id);
             //- Texture Filter
-            if (object->material.texture.filer == Datatypes::ImageFilter::LINEAR) {
+            if (object->material.texture.filter == Datatypes::ImageFilter::LINEAR) {
                 glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
                 glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-            } else if (object->material.texture.filer == Datatypes::ImageFilter::NEAREST) {
+            } else if (object->material.texture.filter == Datatypes::ImageFilter::NEAREST) {
                 glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
                 glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
             } else {
@@ -133,7 +133,6 @@ void RenderServer::render()
                 glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
                 glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
             }
-
             //- Repeat Mode
             if (object->material.texture.repeat_mode == Datatypes::ImageRepeatMode::REPEAT) {
                 glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_S, GL_REPEAT);
@@ -149,13 +148,13 @@ void RenderServer::render()
                 glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_S, GL_REPEAT);
                 glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_WRAP_T, GL_REPEAT);
             }
-
             glTexImage2D(GL_TEXTURE_2D_ARRAY, 0, GL_RGBA, object->material.texture.width, object->material.texture.height, 0 , GL_RGBA, GL_UNSIGNED_BYTE, object->material.texture.getData());
             glGenerateMipmap(GL_TEXTURE_2D_ARRAY);
-
             glBindTexture(GL_TEXTURE_2D_ARRAY, object->material.texture.getGlTexture());
-        }   
 
+            texture_index.push_back((GLint)object->material.texture.getGlTexture());
+        }   
+        
         model.push_back(object->getTransform());
 
         total_prev_vert_count += (uint32_t)object->mesh.vertices.size();
@@ -173,8 +172,9 @@ void RenderServer::render()
     glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
     int projectionLoc = glGetUniformLocation(m_default_shader.ID, "projection");
     glUniformMatrix4fv(projectionLoc, 1, GL_FALSE, glm::value_ptr(projection));
-    int textureLoc = glGetUniformLocation(m_default_shader.ID, "textures");
-    glUniform1i(textureLoc, 0);
+    int textureLoc = glGetUniformLocation(m_default_shader.ID, "tex[0]");
+    if (textureLoc != -1)
+        glUniform1iv(textureLoc, static_cast<GLsizei>(texture_index.size()), texture_index.data());
 
     glBindVertexArray(VAO);
 

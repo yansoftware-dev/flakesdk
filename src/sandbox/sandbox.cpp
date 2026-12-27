@@ -2,6 +2,7 @@
 
 #include <any>
 #include <string>
+#include <cstdlib>
 
 inline Flake::GlobalServer globalServer;
 inline Flake::RenderServer renderServer;
@@ -30,43 +31,29 @@ int main(void)
 
     Datatypes::MeshObject cube;
     Datatypes::MeshObject cube2;
-    Datatypes::MeshObject cube3;
     cube.mesh.makeCube();
     cube2.mesh.makeCube();
-    cube3.mesh.makeCube();
+
+    cube.setPosition(1.0f, 0.0f, 0.0f);
+    cube2.setPosition(-1.0f, 0.0f, 0.0f);
 
     Datatypes::Material material;
-    Datatypes::Material material2;
     material.texture.setTexture("src\\sandbox\\asssets\\catpfp.png", 1);
-    material.texture.filer = Datatypes::ImageFilter::LINEAR;
+    material.texture.filter = Datatypes::ImageFilter::NEAREST;
     material.texture.repeat_mode = Datatypes::ImageRepeatMode::REPEAT;
-
-    material2.texture.setTexture("src\\sandbox\\asssets\\femme_soule.png", 2);
-    material2.texture.filer = Datatypes::ImageFilter::LINEAR;
-    material2.texture.repeat_mode = Datatypes::ImageRepeatMode::REPEAT;
+    Datatypes::Material material2;
+    material.texture.setTexture("src\\sandbox\\asssets\\femme_soule.png", 2);
+    material.texture.filter = Datatypes::ImageFilter::NEAREST;
+    material.texture.repeat_mode = Datatypes::ImageRepeatMode::REPEAT;
 
     cube.material = material;
     cube2.material = material2;
-    cube3.material = material;
 
     Datatypes::Camera camera;
     camera.setFreeCamera(true);
 
     renderServer.addToQueue(cube);
     renderServer.addToQueue(cube2);
-    renderServer.addToQueue(cube3);
-
-    cube2.setPosition(1,1,1);
-    cube3.setPosition(-1,-1,-1);
-
-    float x = 1.0f; 
-    float y = 1.0f;
-    float z = 1.0f;
-    bool triplanar = false;
-    float uvsx = 1.0f;
-    float uvsy = 1.0f;
-    float uvox = 0.0f;
-    float uvoy = 0.0f;
 
     while (!windowServer.shouldWindowClose(window))
     {   
@@ -78,14 +65,7 @@ int main(void)
         renderServer.setCameraProjection(camera.getProjection());
         renderServer.setCameraTransform(camera.getViewMatrix());
 
-        cube.scale.x = x;
-        cube.scale.y = y;
-        cube.scale.z = z;
-        cube.material.triplanar = triplanar;
-        cube.material.uv_scale.x = uvsx;
-        cube.material.uv_scale.y = uvsy;
-        cube.material.uv_offset.x = uvox;
-        cube.material.uv_offset.y = uvoy;
+
         
         renderServer.clear();
         renderServer.render();
@@ -107,14 +87,6 @@ int main(void)
                 renderServer.setRenderMode(Flake::RenderMode::NORMAL);
             }
         }
-        ImGui::DragFloat("Scale X", &x, 0.25f);
-        ImGui::DragFloat("Scale Y", &y, 0.25f);
-        ImGui::DragFloat("Scale Z", &z, 0.25f);
-        ImGui::Checkbox("Triplanar", &triplanar);
-        ImGui::DragFloat("UVs X", &uvsx, 0.25f);
-        ImGui::DragFloat("UVs Y", &uvsy, 0.25f);
-        ImGui::DragFloat("UVo X", &uvox, 0.25f);
-        ImGui::DragFloat("UVo Y", &uvoy, 0.25f);
 
         ImGui::End();
 

@@ -23,7 +23,7 @@ namespace Datatypes {
         int width, height, color_channels;
         bool empty = true;
 
-        ImageFilter filer = ImageFilter::LINEAR;
+        ImageFilter filter = ImageFilter::LINEAR;
         ImageRepeatMode repeat_mode = ImageRepeatMode::REPEAT;
         unsigned char* bytes;
 

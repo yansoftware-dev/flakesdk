@@ -29,7 +29,7 @@ namespace Flake {
 
         std::vector<Datatypes::MeshObject*> m_render_queue;
         GLuint VAO, VBO, EBO;
-        GLuint texture_array = 0;
+        //GLuint texture_array = 0;
         
         std::vector<Datatypes::Vertex> v_data;
         std::vector<uint32_t> e_data;

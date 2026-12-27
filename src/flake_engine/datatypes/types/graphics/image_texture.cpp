@@ -11,6 +11,7 @@ void ImageTexture::setTexture(std::string path_to_texture, uint32_t id)
     texture_id = id;
     stbi_set_flip_vertically_on_load(true);
     bytes = stbi_load(path.c_str(), &width, &height, &color_channels, 0);
+    glGenTextures(id, &gl_texture);
     empty = false;
 }
 
