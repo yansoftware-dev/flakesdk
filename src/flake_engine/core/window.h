@@ -1,41 +1,57 @@
+/*
+Flake Software Development Kit
+
+Name: window.h
+Author: Jan Matějka
+Date created: 28.12.2026
+Purpose: Define Window Classes and Window Systems
+
+All rights reserved under the APACHE 2.0 LICENSE
+*/
+
 #pragma once
 
-#include <glad/glad.h>
+#include <cstdint>
+#include <string>
 #include <GLFW/glfw3.h>
-#include "string"
 
-namespace Flake {
-
-    enum WindowState {
-        windowed,
-        maximized,
-        //fullscreen
+namespace Flake
+{   
+    enum WindowState
+    {
+        WINDOWED,
+        MAXIMIZED
     };
 
-    struct WindowObject {   
-    public:
-        int width, height = 500;
+    class Window
+    {
+    public:   
+        //Default values
+        uint32_t width = 1280; 
+        uint32_t height = 720; 
         std::string title = "Flake window";
+        bool should_close = false;
+        WindowState state = WindowState::WINDOWED; 
         GLFWwindow* glfw_window = nullptr;
-        WindowState state = WindowState::windowed;
+    private:
+        
+        ~Window();
     };
 
-    class WindowServer {
+    class WindowSystem
+    {
     public:
-        ~WindowServer();
+        void createWindow(Window& window);
+        void updateWindow(Window& window);
+        void closeWindow(Window& window);
 
-        void createWindow(WindowObject& window);
-        void updateWindow(WindowObject& window);
-        void closeWindow(WindowObject& window);
-
-        void changeWindowTitle(std::string& new_title, WindowObject& window);
-        GLFWwindow* getCurrentWindow() const;
-        bool shouldWindowClose(WindowObject& window) const;
-        void setWindowShouldClose(WindowObject& window, bool value);
+        void setWindowShouldClose(Window& window, bool yes_no);
+        void setWindowTitle(Window& window, std::string new_title);
+        bool windowShouldClose(Window& window) const;
     private:
         static void framebufferSizeCallback(GLFWwindow* window, int width, int height);
-        int m_framebufferWidth = 0;
-        int m_framebufferHeight = 0;
+        int m_framebuffer_width, m_framebuffer_height;
+        ~WindowSystem();
+        
     };
-
-}   //namespace Flake
+} // namespace Flake
