@@ -13,6 +13,7 @@ All rights reserved under the APACHE 2.0 LICENSE
 
 #include <cstdint>
 #include <string>
+#include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
 namespace Flake
@@ -33,14 +34,14 @@ namespace Flake
         bool should_close = false;
         WindowState state = WindowState::WINDOWED; 
         GLFWwindow* glfw_window = nullptr;
-    private:
-        
         ~Window();
     };
 
     class WindowSystem
     {
     public:
+        ~WindowSystem();
+
         void createWindow(Window& window);
         void updateWindow(Window& window);
         void closeWindow(Window& window);
@@ -50,8 +51,6 @@ namespace Flake
         bool windowShouldClose(Window& window) const;
     private:
         static void framebufferSizeCallback(GLFWwindow* window, int width, int height);
-        int m_framebuffer_width, m_framebuffer_height;
-        ~WindowSystem();
-        
+        int m_framebuffer_width, m_framebuffer_height;        
     };
 } // namespace Flake

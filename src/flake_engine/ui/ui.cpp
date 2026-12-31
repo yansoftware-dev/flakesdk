@@ -5,7 +5,7 @@
 
 using namespace Flake;
 
-void UIServer::initialize() 
+void UserInterfaceSystem::initialize() 
 {
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
@@ -19,7 +19,7 @@ void UIServer::initialize()
     ImGui_ImplGlfw_InitForOpenGL(glfwGetCurrentContext(), true);
     ImGui_ImplOpenGL3_Init("#version 330");
 }
-void UIServer::begin() 
+void UserInterfaceSystem::begin() 
 {
     glfwPollEvents();
     if (glfwGetWindowAttrib(glfwGetCurrentContext(), GLFW_ICONIFIED) != 0) {
@@ -35,11 +35,11 @@ void UIServer::begin()
         ImGuiDockNodeFlags_PassthruCentralNode
     );
 }
-void UIServer::setStyle(UIStyle style) 
+void UserInterfaceSystem::setStyle(UserInterfaceStyle style) 
 {
-    if (style == UIStyle::DARK) { ImGui::StyleColorsDark(); }
-    else if (style == UIStyle::LIGHT) { ImGui::StyleColorsLight(); }
-    else if (style == UIStyle::CLASSIC) { ImGui::StyleColorsClassic(); }
+    if (style == UserInterfaceStyle::DARK) { ImGui::StyleColorsDark(); }
+    else if (style == UserInterfaceStyle::LIGHT) { ImGui::StyleColorsLight(); }
+    else if (style == UserInterfaceStyle::CLASSIC) { ImGui::StyleColorsClassic(); }
     else { std::cout << "No UI style selected -> using default style. (DARK)" << std::endl; ImGui::StyleColorsDark(); }
 
     m_mainScale = ImGui_ImplGlfw_GetContentScaleForMonitor(glfwGetPrimaryMonitor());
@@ -53,7 +53,7 @@ void UIServer::setStyle(UIStyle style)
         imGuiStyle.Colors[ImGuiCol_WindowBg].w = 1.0f;
     }
 }
-void UIServer::end() 
+void UserInterfaceSystem::end() 
 {
     ImGui::Render();
 
@@ -66,7 +66,7 @@ void UIServer::end()
 
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
-void UIServer::destroy() 
+void UserInterfaceSystem::destroy() 
 {
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplGlfw_Shutdown();

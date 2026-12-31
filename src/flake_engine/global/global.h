@@ -5,7 +5,7 @@
 #include <any>
 
 namespace Flake {
-    class GlobalServer {
+    class GlobalSystem {
     public:
         void setVariable(std::string name, std::any value);
         std::any getVariable(std::string name);

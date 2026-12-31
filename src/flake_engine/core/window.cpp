@@ -12,7 +12,6 @@ All rights reserved under the APACHE 2.0 LICENSE
 #include "window.h"
 
 #include <stdexcept>
-#include <glad/glad.h>
 
 using namespace Flake;
 
@@ -78,6 +77,7 @@ void WindowSystem::updateWindow(Window& window)
     window.width = m_framebuffer_width;
     window.height = m_framebuffer_height;
     glViewport(0, 0, m_framebuffer_width, m_framebuffer_height);
+    glClear(GL_COLOR_BUFFER_BIT);
 }
 
 void WindowSystem::closeWindow(Window& window)
@@ -97,5 +97,5 @@ void WindowSystem::setWindowTitle(Window& window, std::string new_title)
 
 bool WindowSystem::windowShouldClose(Window& window) const 
 {
-    glfwWindowShouldClose(window.glfw_window);
+    return glfwWindowShouldClose(window.glfw_window);
 }

@@ -5,7 +5,7 @@
 #include <vector>
 
 namespace Flake {
-    class OutputServer {
+    class OutputSystem {
     public:
         void print(std::string value);
         void println(std::string value);

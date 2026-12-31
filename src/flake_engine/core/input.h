@@ -27,7 +27,7 @@ namespace Flake {
         Action action = nullptr;
     };
 
-    class InputServer {
+    class InputSystem {
     public:
         void addEvent(InputEvent new_event);
         void processInput(GLFWwindow* window);

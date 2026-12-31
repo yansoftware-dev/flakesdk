@@ -16,7 +16,7 @@ namespace Flake
         OVERWRITE_EXISTING
     };
 
-    class FileServer {
+    class FileSystem {
     public:
         File createFile(std::string name, std::string path);
 

@@ -5,7 +5,7 @@
 
 using namespace Flake;
 
-void InputServer::addEvent(InputEvent new_event) {
+void InputSystem::addEvent(InputEvent new_event) {
     if (eventsCount >= sizeof(events) / sizeof(events[0])) {
         throw std::runtime_error("Too many Input events!");
         return;
@@ -15,7 +15,7 @@ void InputServer::addEvent(InputEvent new_event) {
     eventsCount++;
 }
 
-void InputServer::processInput(GLFWwindow* window) {
+void InputSystem::processInput(GLFWwindow* window) {
     for (InputEvent event : events) {
         if (event.device == KEYBOARD) {
             if (glfwGetKey(window, event.glfw_key) != event.glfw_key_state) continue;

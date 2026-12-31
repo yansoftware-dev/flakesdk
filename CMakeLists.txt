@@ -188,80 +188,80 @@ target_link_libraries(sandbox
         flakesdk
 )
 
-#- Flake SDK Editor (tool)
-
-file(GLOB_RECURSE EDITOR_SOURCES CONFIGURE_DEPENDS
-    "${SDK_TOOLS_EDITOR}/*.cpp"
-)
-
-add_executable(flakeditor
-    ${EDITOR_SOURCES}
-)
-
-target_include_directories(flakeditor
-    PRIVATE
-        "${SRC_DIR}"
-)
-
-target_link_libraries(flakeditor
-    PRIVATE
-        flakesdk
-)
-
-#- Flake SDK Hinge Mapper (tool)
-
-file(GLOB_RECURSE MAPPER_SOURCES CONFIGURE_DEPENDS
-    "${SDK_TOOLS_MAPPER}/*.cpp"
-)
-
-add_executable(hinge_mapper
-    ${MAPPER_SOURCES}
-)
-
-target_include_directories(hinge_mapper
-    PRIVATE
-        "${SRC_DIR}"
-)
-
-target_link_libraries(hinge_mapper
-    PRIVATE
-        flakesdk
-)
-
-#- Flake SDK Project Generator (tool)
-
-file(GLOB_RECURSE PROJECT_GENERATOR_SOURCES CONFIGURE_DEPENDS
-    "${SDK_TOOLS_FLPGEN}/*.cpp"
-)
-
-add_executable(flpgen
-    ${PROJECT_GENERATOR_SOURCES}
-)
-
-target_include_directories(flpgen
-    PRIVATE
-        "${SRC_DIR}"
-)
-
-target_link_libraries(flpgen
-    PRIVATE
-        flakesdk
-)
+#   #- Flake SDK Editor (tool)
+#   
+#   file(GLOB_RECURSE EDITOR_SOURCES CONFIGURE_DEPENDS
+#       "${SDK_TOOLS_EDITOR}/*.cpp"
+#   )
+#   
+#   add_executable(flakeditor
+#       ${EDITOR_SOURCES}
+#   )
+#   
+#   target_include_directories(flakeditor
+#       PRIVATE
+#           "${SRC_DIR}"
+#   )
+#   
+#   target_link_libraries(flakeditor
+#       PRIVATE
+#           flakesdk
+#   )
+#   
+#   #- Flake SDK Hinge Mapper (tool)
+#   
+#   file(GLOB_RECURSE MAPPER_SOURCES CONFIGURE_DEPENDS
+#       "${SDK_TOOLS_MAPPER}/*.cpp"
+#   )
+#   
+#   add_executable(hinge_mapper
+#       ${MAPPER_SOURCES}
+#   )
+#   
+#   target_include_directories(hinge_mapper
+#       PRIVATE
+#           "${SRC_DIR}"
+#   )
+#   
+#   target_link_libraries(hinge_mapper
+#       PRIVATE
+#           flakesdk
+#   )
+#   
+#   #- Flake SDK Project Generator (tool)
+#   
+#   file(GLOB_RECURSE PROJECT_GENERATOR_SOURCES CONFIGURE_DEPENDS
+#       "${SDK_TOOLS_FLPGEN}/*.cpp"
+#   )
+#   
+#   add_executable(flpgen
+#       ${PROJECT_GENERATOR_SOURCES}
+#   )
+#   
+#   target_include_directories(flpgen
+#       PRIVATE
+#           "${SRC_DIR}"
+#   )
+#   
+#   target_link_libraries(flpgen
+#       PRIVATE
+#           flakesdk
+#   )
 
 #- Specific Compiler settings
 
 if(MSVC)
     target_compile_options(flakesdk PRIVATE /W4)
-    target_compile_options(flakeditor PRIVATE /W4)
-    target_compile_options(hinge_mapper PRIVATE /W4)
-    target_compile_options(flpgen PRIVATE /W4)
+#    target_compile_options(flakeditor PRIVATE /W4)
+#    target_compile_options(hinge_mapper PRIVATE /W4)
+#    target_compile_options(flpgen PRIVATE /W4)
 
     target_compile_options(sandbox PRIVATE /W4)
 else()
     target_compile_options(flakesdk PRIVATE -Wall -Wextra -Wpedantic)
-    target_compile_options(flakeditor PRIVATE -Wall -Wextra -Wpedantic)
-    target_compile_options(hinge_mapper PRIVATE -Wall -Wextra -Wpedantic)
-    target_compile_options(flpgen PRIVATE -Wall -Wextra -Wpedantic)
+#    target_compile_options(flakeditor PRIVATE -Wall -Wextra -Wpedantic)
+#    target_compile_options(hinge_mapper PRIVATE -Wall -Wextra -Wpedantic)
+#    target_compile_options(flpgen PRIVATE -Wall -Wextra -Wpedantic)
     
     target_compile_options(sandbox PRIVATE -Wall -Wextra -Wpedantic)
 endif()

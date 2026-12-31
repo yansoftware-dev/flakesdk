@@ -10,7 +10,7 @@
 
 using namespace Flake;
 
-void FileServer::writeFile(File file, std::string content)
+void FileSystem::writeFile(File file, std::string content)
 {
     std::filesystem::path directory = file.path;
     std::filesystem::path filePath = directory / file.name;
@@ -19,7 +19,7 @@ void FileServer::writeFile(File file, std::string content)
     std::filesystem::create_directories(directory, error);
 
     if (error) {
-        Flake::OutputServer output;
+        Flake::OutputSystem output;
         output.printErr("Couldn't create directory '" +
                         directory.string() + "': " +
                         error.message());
@@ -29,7 +29,7 @@ void FileServer::writeFile(File file, std::string content)
     std::ofstream newFile(filePath);
 
     if (!newFile.is_open()) {
-        Flake::OutputServer output;
+        Flake::OutputSystem output;
         output.printErr("Couldn't open file '" + filePath.string() + "'");
         return;
     }
@@ -37,7 +37,7 @@ void FileServer::writeFile(File file, std::string content)
     newFile << content;
 }
 
-void FileServer::appendToFile(File file, std::string content)
+void FileSystem::appendToFile(File file, std::string content)
 {
     std::filesystem::path directory = file.path;
     std::filesystem::path filePath = directory / file.name;
@@ -46,7 +46,7 @@ void FileServer::appendToFile(File file, std::string content)
     std::filesystem::create_directories(directory, error);
 
     if (error) {
-        Flake::OutputServer output;
+        Flake::OutputSystem output;
         output.printErr("Couldn't create directory '" +
                         directory.string() + "': " +
                         error.message());
@@ -56,7 +56,7 @@ void FileServer::appendToFile(File file, std::string content)
     std::ofstream targetFile(filePath, std::ios::app);
 
     if (!targetFile.is_open()) {
-        Flake::OutputServer output;
+        Flake::OutputSystem output;
         output.printErr((std::string)"Couldn't open file for writing.");
         return;
     }
@@ -64,12 +64,12 @@ void FileServer::appendToFile(File file, std::string content)
     targetFile << content;
 }
 
-std::string FileServer::readFile(File file)
+std::string FileSystem::readFile(File file)
 {
     std::ifstream read_file(file.path + file.name);
 
     if (!read_file.is_open()) {
-        Flake::OutputServer output;
+        Flake::OutputSystem output;
         output.printErr("Couldn't open file '" + file.name + "' at '" + file.path + "'");
         return {};
     }
@@ -80,7 +80,7 @@ std::string FileServer::readFile(File file)
     return content.str();
 }
 
-void FileServer::removeFile(File file)
+void FileSystem::removeFile(File file)
 {
     std::filesystem::path filePath = std::filesystem::path(file.path) / file.name;
 
@@ -88,7 +88,7 @@ void FileServer::removeFile(File file)
     bool removed = std::filesystem::remove(filePath, error);
 
     if (error) {
-        Flake::OutputServer output;
+        Flake::OutputSystem output;
         output.printErr(
             "Couldn't remove file '" +
             filePath.string() +
@@ -99,7 +99,7 @@ void FileServer::removeFile(File file)
     }
 
     if (!removed) {
-        Flake::OutputServer output;
+        Flake::OutputSystem output;
         output.printErr(
             "File does not exist: " + filePath.string()
         );
@@ -107,7 +107,7 @@ void FileServer::removeFile(File file)
     }
 }
 
-File FileServer::createFile(std::string name, std::string path)
+File FileSystem::createFile(std::string name, std::string path)
 {
     File file;
     file.name = name;
@@ -116,21 +116,21 @@ File FileServer::createFile(std::string name, std::string path)
     return file;
 }
 
-void FileServer::createFolder(std::string name, std::string path)
+void FileSystem::createFolder(std::string name, std::string path)
 {
     std::filesystem::path folderPath = std::filesystem::path(path) / name;
     std::error_code err;
     std::filesystem::create_directories(folderPath, err);
 }
 
-void FileServer::removeFolder(std::string path)
+void FileSystem::removeFolder(std::string path)
 {
     std::filesystem::path folderPath = std::filesystem::path(path);
     std::error_code err;
     bool removed = std::filesystem::remove(path);
 
     if(!removed) {
-        Flake::OutputServer output;
+        Flake::OutputSystem output;
         output.printErr(
             "Couldn't remove: " + folderPath.string()
         );
@@ -138,7 +138,7 @@ void FileServer::removeFolder(std::string path)
     }
 }
 
-void FileServer::copy(std::string from_path, std::string to_path, CopyMethods method)
+void FileSystem::copy(std::string from_path, std::string to_path, CopyMethods method)
 {
     auto copy_method = std::filesystem::copy_options::none;
 

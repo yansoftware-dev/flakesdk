@@ -6,16 +6,16 @@
 #include "imgui/imgui_stdlib.h"
 
 namespace Flake {
-    enum UIStyle {
+    enum UserInterfaceStyle {
         DARK,
         LIGHT,
         CLASSIC
     };
 
-    class UIServer {
+    class UserInterfaceSystem {
     public:
         void initialize();
-        void setStyle(UIStyle style);
+        void setStyle(UserInterfaceStyle style);
         void begin();
         void end();
         void destroy();
